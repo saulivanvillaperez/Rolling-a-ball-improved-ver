@@ -98,7 +98,7 @@ void FixedUpdate()
  if (count >= 49)
         {
  // Display the win text.
-            winTextObject.SetActive(true);
+            FindObjectOfType<YouWin>().Ganar();
 
  // Destroy the enemy GameObject.
            GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");
@@ -112,15 +112,15 @@ void FixedUpdate()
 
 private void OnCollisionEnter(Collision collision)
 {
- if (collision.gameObject.CompareTag("Enemy"))
+    if (collision.gameObject.CompareTag("Enemy"))
     {
- // Destroy the current object
+        // Detener música
+        FindObjectOfType<MusicaFondo>().DetenerMusica();
+
         Destroy(gameObject); 
- 
- // Update the winText to display "You Lose!"
+
         winTextObject.gameObject.SetActive(true);
         winTextObject.GetComponent<TextMeshProUGUI>().text = "You Lose!";
- 
     }
 }
 
